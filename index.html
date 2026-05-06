@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Motion Sensor Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="motion-overlay" id="motionOverlay" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live Smartphone Motion</p>
+          <h1>Motion Sensor Dashboard</h1>
+        </div>
+        <button class="icon-button" id="settingsButton" aria-label="Open settings">
+          <span class="gear-icon" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <main class="content">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="status-pill" id="sensorStatus">Sensors are waiting for permission.</p>
+            <p class="hero-text">
+              Visualise acceleration, estimated speed, and rotation live from your phone in a format that
+              feels native on modern mobile browsers.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" id="enableButton">Enable Motion Sensors</button>
+            <button class="secondary-button" id="resetButton">Reset Speed</button>
+          </div>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrap">
+            <table class="sensor-table" aria-label="Live motion sensor measurements">
+              <thead>
+                <tr class="precision-row">
+                  <th class="sticky-title">Precision</th>
+                  <th>
+                    <label class="select-shell">
+                      <span class="visually-hidden">Precision for X column</span>
+                      <select data-decimals-target="x">
+                        <option value="0">x</option>
+                        <option value="1">x.x</option>
+                        <option value="2" selected>x.xx</option>
+                        <option value="3">x.xxx</option>
+                      </select>
+                    </label>
+                  </th>
+                  <th>
+                    <label class="select-shell">
+                      <span class="visually-hidden">Precision for Y column</span>
+                      <select data-decimals-target="y">
+                        <option value="0">x</option>
+                        <option value="1">x.x</option>
+                        <option value="2" selected>x.xx</option>
+                        <option value="3">x.xxx</option>
+                      </select>
+                    </label>
+                  </th>
+                  <th>
+                    <label class="select-shell">
+                      <span class="visually-hidden">Precision for Z column</span>
+                      <select data-decimals-target="z">
+                        <option value="0">x</option>
+                        <option value="1">x.x</option>
+                        <option value="2" selected>x.xx</option>
+                        <option value="3">x.xxx</option>
+                      </select>
+                    </label>
+                  </th>
+                  <th>
+                    <label class="select-shell">
+                      <span class="visually-hidden">Precision for All axes column</span>
+                      <select data-decimals-target="all">
+                        <option value="0">x</option>
+                        <option value="1">x.x</option>
+                        <option value="2" selected>x.xx</option>
+                        <option value="3">x.xxx</option>
+                      </select>
+                    </label>
+                  </th>
+                </tr>
+                <tr class="label-row">
+                  <th>Measurement</th>
+                  <th data-column-label="x">X</th>
+                  <th data-column-label="y">Y</th>
+                  <th data-column-label="z">Z</th>
+                  <th data-column-label="all">All Axes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row">
+                  <th colspan="5">
+                    <div class="group-header">
+                      <div>
+                        <p class="group-title">Acceleration</p>
+                        <p class="group-subtitle">Linear acceleration from the device motion API</p>
+                      </div>
+                      <div class="group-controls">
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Acceleration units</span>
+                          <select data-group-unit="acceleration">
+                            <option value="ms2" selected>m/s^2</option>
+                            <option value="g">g</option>
+                          </select>
+                        </label>
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Acceleration axis display</span>
+                          <select data-group-view="acceleration">
+                            <option value="both" selected>XYZ + All</option>
+                            <option value="xyz">XYZ only</option>
+                            <option value="all">All axes only</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr data-group="acceleration">
+                  <th>Current</th>
+                  <td data-value="acceleration-x">--</td>
+                  <td data-value="acceleration-y">--</td>
+                  <td data-value="acceleration-z">--</td>
+                  <td data-value="acceleration-all">--</td>
+                </tr>
+
+                <tr class="group-row">
+                  <th colspan="5">
+                    <div class="group-header">
+                      <div>
+                        <p class="group-title">Speed</p>
+                        <p class="group-subtitle">Estimated by integrating acceleration over time</p>
+                      </div>
+                      <div class="group-controls">
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Speed units</span>
+                          <select data-group-unit="speed">
+                            <option value="ms" selected>m/s</option>
+                            <option value="kmh">km/h</option>
+                          </select>
+                        </label>
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Speed axis display</span>
+                          <select data-group-view="speed">
+                            <option value="both" selected>XYZ + All</option>
+                            <option value="xyz">XYZ only</option>
+                            <option value="all">All axes only</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr data-group="speed">
+                  <th>Current</th>
+                  <td data-value="speed-x">--</td>
+                  <td data-value="speed-y">--</td>
+                  <td data-value="speed-z">--</td>
+                  <td data-value="speed-all">--</td>
+                </tr>
+
+                <tr class="group-row">
+                  <th colspan="5">
+                    <div class="group-header">
+                      <div>
+                        <p class="group-title">Rotation</p>
+                        <p class="group-subtitle">Orientation angles derived from device orientation</p>
+                      </div>
+                      <div class="group-controls">
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Rotation units</span>
+                          <select data-group-unit="rotation">
+                            <option value="deg" selected>Degrees</option>
+                            <option value="rad">Radians</option>
+                          </select>
+                        </label>
+                        <label class="select-shell compact">
+                          <span class="visually-hidden">Rotation axis display</span>
+                          <select data-group-view="rotation">
+                            <option value="both" selected>XYZ + All</option>
+                            <option value="xyz">XYZ only</option>
+                            <option value="all">All axes only</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+                <tr data-group="rotation">
+                  <th>Current</th>
+                  <td data-value="rotation-x">--</td>
+                  <td data-value="rotation-y">--</td>
+                  <td data-value="rotation-z">--</td>
+                  <td data-value="rotation-all">--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="notes-card">
+          <h2>Notes</h2>
+          <ul>
+            <li>Some phones require HTTPS and a tap on the enable button before motion sensors become available.</li>
+            <li>Speed is an estimate and can drift over time because it is derived from acceleration.</li>
+            <li>Rotation uses device orientation angles and may depend on the browser's sensor permissions.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <div class="settings-sheet hidden" id="settingsSheet" aria-hidden="true">
+      <div class="settings-backdrop" data-close-settings></div>
+      <section class="settings-panel" aria-labelledby="settingsTitle" role="dialog" aria-modal="true">
+        <div class="settings-header">
+          <div>
+            <p class="eyebrow">Appearance</p>
+            <h2 id="settingsTitle">Theme Settings</h2>
+          </div>
+          <button class="icon-button subtle" data-close-settings aria-label="Close settings">
+            <span class="close-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-copy">
+            <h3>Background colour</h3>
+            <p>Controls the page backdrop behind the dashboard cards.</p>
+          </div>
+          <div class="palette-grid" id="backgroundPalette" aria-label="Background colour palette"></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-copy">
+            <h3>Body colour</h3>
+            <p>Controls the card surfaces and table body.</p>
+          </div>
+          <div class="palette-grid" id="surfacePalette" aria-label="Body colour palette"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
